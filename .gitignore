@@ -1,0 +1,7 @@
+echo ".venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+*.pyc
+prueba.py" > .gitignore
