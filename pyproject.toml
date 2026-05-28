@@ -3,7 +3,7 @@ requires = ["setuptools>=42", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cmdrun"
+name = "cmdrunner"
 version = "1.1.0"
 description = "Run shell commands with persistent directory context, logging, and color output."
 readme = "README.md"
