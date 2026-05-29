@@ -4,10 +4,10 @@ runner.py — Core CommandRunner class for cmdrun.
 
 import subprocess
 import os
+import sys
 import json
 from datetime import datetime
 from typing import Optional, Union
-
 
 # ------------------------------------------------------------------ #
 #  Optional color support via colorama                                #
@@ -106,8 +106,15 @@ class CommandRunner:
         :returns: :class:`CommandResult` with ``.stdout``, ``.stderr``, ``.returncode``.
         """
         # Normalize command
-        use_shell = isinstance(command, str)
-        display_cmd = command if use_shell else " ".join(command)
+        # On Windows always use shell=True so built-in commands (echo, dir, etc.)
+        # work correctly whether the user passes a string or a list.
+        is_windows = sys.platform == "win32"
+        if isinstance(command, list):
+            display_cmd = " ".join(command)
+            command = display_cmd if is_windows else command
+        else:
+            display_cmd = command
+        use_shell = True if is_windows else isinstance(command, str)
 
         merged_env = {**os.environ, **(env or {})}
 

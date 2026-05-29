@@ -1,8 +1,8 @@
-# cmdrun
+# pycmdrun
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![PyPI](https://img.shields.io/badge/pypi-cmdrun-orange)](https://pypi.org/project/cmdrun)
+[![PyPI](https://img.shields.io/badge/pypi-pycmdrun-orange)](https://pypi.org/project/pycmdrun)
 
 Run shell commands with **persistent directory context**, **full logging**, **color output**, and **log export**.
 
@@ -11,13 +11,13 @@ Run shell commands with **persistent directory context**, **full logging**, **co
 ## Installation
 
 ```bash
-pip install cmdrun
+pip install pycmdrun
 ```
 
 With color support:
 
 ```bash
-pip install cmdrun[color]
+pip install pycmdrun[color]
 ```
 
 ---
@@ -25,10 +25,10 @@ pip install cmdrun[color]
 ## Quick start
 
 ```python
-from cmdrun import cmd
+from pycmdrun import cmd
 
 cmd.cd(r"C:\Users\Fede\Desktop")
-cmd.run("echo Hello from cmdrun")
+cmd.run("echo Hello from pycmdrun")
 cmd.run(["pip", "install", "numpy"])   # list form also works
 
 print(cmd.log)
@@ -121,7 +121,7 @@ Returns the current working directory.
 Prints each command and its result in real time as it runs:
 
 ```python
-from cmdrun import CommandRunner
+from pycmdrun import CommandRunner
 
 cmd = CommandRunner(verbose=True)
 cmd.cd("/tmp")
@@ -143,7 +143,7 @@ Output:
 Install `colorama` to get colored output in the log and verbose mode:
 
 ```bash
-pip install cmdrun[color]
+pip install pycmdrun[color]
 # or
 pip install colorama
 ```
